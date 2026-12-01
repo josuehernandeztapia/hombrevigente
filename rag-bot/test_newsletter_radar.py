@@ -88,12 +88,23 @@ class TestTrialSignal(unittest.TestCase):
         st = _study(first="2026-11-20", results="2026-11-25", status="COMPLETED")
         self.assertEqual(radar.trial_signal(st, SINCE), "resultados")
 
-    def test_detenido(self):
-        self.assertEqual(radar.trial_signal(_study(status="TERMINATED"), SINCE), "detenido")
+    def test_detenido_reciente(self):
+        # Pelacarsen real: paró 2026-10-25, registro editado 2026-11-27.
+        st = _study(status="TERMINATED", completed="2026-10-25", updated="2026-11-27")
+        st["protocolSection"]["statusModule"]["completionDateStruct"]["type"] = "ACTUAL"
+        self.assertEqual(radar.trial_signal(st, SINCE), "detenido")
 
-    def test_detenido_viejo_no(self):
-        st = _study(status="TERMINATED", updated="2025-01-01")
+    def test_terminado_viejo_con_edicion_administrativa_no(self):
+        """Codex #137: lastUpdatePost fecha la edición, no el paro."""
+        st = _study(status="TERMINATED", completed="2019-05-01", updated="2026-11-20")
+        st["protocolSection"]["statusModule"]["completionDateStruct"]["type"] = "ACTUAL"
         self.assertIsNone(radar.trial_signal(st, SINCE))
+
+    def test_terminado_sin_fecha_actual_no(self):
+        st = _study(status="TERMINATED", completed="2026-11-01", updated="2026-11-20")
+        st["protocolSection"]["statusModule"]["completionDateStruct"]["type"] = "ANTICIPATED"
+        self.assertIsNone(radar.trial_signal(st, SINCE))
+        self.assertIsNone(radar.trial_signal(_study(status="SUSPENDED"), SINCE))
 
     def test_completado_reciente_vs_viejo(self):
         self.assertEqual(
@@ -103,6 +114,35 @@ class TestTrialSignal(unittest.TestCase):
     def test_fecha_solo_mes(self):
         self.assertEqual(radar._date("2026-09"), dt.date(2026, 9, 1))
         self.assertIsNone(radar._date("basura"))
+
+
+class TestPaginacion(unittest.TestCase):
+    def test_sigue_next_page_token(self):
+        """Codex #137: una señal en la página 2 no debe perderse."""
+        from unittest.mock import patch
+
+        pages = {
+            None: {"studies": [_study(nct="NCT1", title="ruido")], "nextPageToken": "p2"},
+            "p2": {"studies": [_study(nct="NCT2", title="Evaluating ER-100", first="2026-11-20")]},
+        }
+        seen = []
+
+        class _R:
+            def __init__(self, d):
+                self._d = d
+
+            def json(self):
+                return self._d
+
+        def fake_get(url, params=None, tries=2):
+            seen.append(params.get("pageToken"))
+            return _R(pages[params.get("pageToken")])
+
+        cfg = radar.RADAR_TOPICS["reprogramacion_parcial"]
+        with patch.object(radar, "_get", fake_get), patch.object(radar.time, "sleep"):
+            out = radar.fetch_trials(cfg, SINCE, 3)
+        self.assertEqual(seen, [None, "p2"])
+        self.assertEqual([i["id"] for i in out], ["NCT2"])
 
 
 class TestPreprints(unittest.TestCase):

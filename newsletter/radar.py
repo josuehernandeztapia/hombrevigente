@@ -111,7 +111,10 @@ RADAR_TOPICS: dict[str, dict] = {
 }
 
 CURATED_SERVERS = ("biorxiv", "medrxiv")
-TERMINAL_BAD = {"TERMINATED", "SUSPENDED", "WITHDRAWN"}
+# Días de holgura entre el paro real de un ensayo y la edición del registro
+# que lo hace visible (los 3 de pelacarsen: 3–6 semanas, oct→nov 2026).
+STOP_LAG_DAYS = 60
+MAX_CTGOV_PAGES = 5  # 250 estudios por tema: de sobra para 14 días
 SIGNAL_RANK = {"resultados": 4, "detenido": 3, "nuevo": 2, "completado": 1}
 
 
@@ -125,6 +128,18 @@ def _date(s: str | None) -> dt.date | None:
         return dt.date.fromisoformat(s if len(s) == 10 else f"{s[:7]}-01")
     except ValueError:
         return None
+
+
+def _actual_stop_date(sm: dict) -> dt.date | None:
+    """Fecha real de paro de un ensayo terminado: término (o término primario)
+    de tipo ACTUAL. Una fecha ANTICIPATED no prueba nada."""
+    for key in ("primaryCompletionDateStruct", "completionDateStruct"):
+        st = sm.get(key) or {}
+        if st.get("type") == "ACTUAL":
+            d = _date(st.get("date"))
+            if d:
+                return d
+    return None
 
 
 def trial_signal(study: dict, since: dt.date) -> str | None:
@@ -143,8 +158,17 @@ def trial_signal(study: dict, since: dt.date) -> str | None:
 
     if results and results >= since:
         return "resultados"
-    if status in TERMINAL_BAD and updated and updated >= since:
-        return "detenido"
+    # `lastUpdatePost` fecha la EDICIÓN del registro, no el cambio de estado:
+    # un ensayo terminado hace años con un cambio de contacto parecía "detenido
+    # esta semana". Para TERMINATED la fecha real de paro es la de término
+    # ACTUAL (pelacarsen: paró 15–25 oct, el registro se editó en nov → de ahí
+    # la holgura). SUSPENDED/WITHDRAWN no traen fecha de cambio en la API: se
+    # omiten antes que inventar una señal.
+    if status == "TERMINATED":
+        stop = _actual_stop_date(sm)
+        if stop and stop >= since - dt.timedelta(days=STOP_LAG_DAYS):
+            return "detenido"
+        return None
     if first and first >= since:
         return "nuevo"
     if status == "COMPLETED" and completed and completed >= since - dt.timedelta(days=180) \
@@ -180,6 +204,7 @@ def trial_item(study: dict, signal: str) -> dict:
         "phase": "/".join(p.replace("PHASE", "Fase ").replace("EARLY_Fase 1", "Fase 0") for p in phases
                           if p != "NA") or "s/fase",
         "sponsor": ps.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", ""),
+        "why_stopped": (sm.get("whyStopped") or "").strip(),
         "link": f"https://clinicaltrials.gov/study/{nct}",
     }
 
@@ -242,7 +267,8 @@ def render(sections: dict[str, dict], *, since: str, until: str, errors: list[st
             lines.append(
                 f"- 📡 **[ensayo · {SIGNAL_LABEL[it['signal']]}]** {it['title']} — "
                 f"{it['sponsor']} · {it['phase']} · {it['status']}  \n"
-                f"  {it['id']} · {it['link']}"
+                + (f"  Motivo (registro): {it['why_stopped'][:200]}  \n" if it.get("why_stopped") else "")
+                + f"  {it['id']} · {it['link']}"
             )
             total += 1
         for it in pre:
@@ -285,16 +311,36 @@ def fetch_preprints(cfg: dict, since: str, until: str, n: int) -> list[dict]:
     if cfg.get("aging_ctx"):
         q += f" AND {AGING_CTX}"
     q += f" AND (FIRST_PDATE:[{since} TO {until}]) AND SRC:PPR"
-    r = _get(f"{EPMC}?query={quote(q)}&format=json&pageSize=25&resultType=core")
+    # 100 por página: el filtro de "tema en el título" corre después, igual
+    # que en CT.gov — con 25 se podía quedar fuera un preprint relevante.
+    r = _get(f"{EPMC}?query={quote(q)}&format=json&pageSize=100&resultType=core")
     items = [preprint_item(x) for x in r.json().get("resultList", {}).get("result", [])]
     items = [i for i in items if preprint_score(i, cfg["anchors"]) >= 3]
     items.sort(key=lambda i: (preprint_score(i, cfg["anchors"]), i["date"]), reverse=True)
     return items[:n]
 
 
-def fetch_trials(cfg: dict, since: dt.date, n: int) -> list[dict]:
-    import requests
+def _ctgov_studies(params: dict, max_pages: int = MAX_CTGOV_PAGES) -> list[dict]:
+    """Todas las páginas (hasta max_pages): el filtro de relevancia y señal
+    corre DESPUÉS, así que quedarse en la página 1 podía perder un registro
+    nuevo o unos resultados que vinieran en la 2."""
+    studies: list[dict] = []
+    token = None
+    for _ in range(max_pages):
+        page = dict(params, pageToken=token) if token else params
+        data = _get(CTGOV, params=page).json()
+        studies += data.get("studies", [])
+        token = data.get("nextPageToken")
+        if not token:
+            break
+        time.sleep(0.3)
+    if token:
+        print(f"::warning::radar: CT.gov truncado a {max_pages} páginas ({params['query.term'][:40]}…)",
+              file=sys.stderr)
+    return studies
 
+
+def fetch_trials(cfg: dict, since: dt.date, n: int) -> list[dict]:
     params = {
         "query.term": cfg["ctgov"],
         "filter.advanced": f"AREA[LastUpdatePostDate]RANGE[{since.isoformat()},MAX]",
@@ -307,9 +353,8 @@ def fetch_trials(cfg: dict, since: dt.date, n: int) -> list[dict]:
             "protocolSection.armsInterventionsModule",
         ]),
     }
-    r = _get(CTGOV, params=params)
     out = []
-    for st in r.json().get("studies", []):
+    for st in _ctgov_studies(params):
         if not trial_matches(st, cfg["must"]):
             continue
         sig = trial_signal(st, since)
