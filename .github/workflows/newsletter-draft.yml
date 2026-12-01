@@ -39,6 +39,14 @@ jobs:
         id: harvest
         run: python newsletter/harvest.py --days 14 --per-topic 4
 
+      # Radar de avances (preprints + ClinicalTrials.gov) — SOLO para el editor:
+      # va al correo de preview y al issue, nunca al número. continue-on-error
+      # porque no debe bloquear el Pulso; la falla NO queda muda: si el archivo
+      # no existe, el correo de aprobación dice "radar no disponible esta semana".
+      - name: Radar de avances (preprints + ensayos registrados)
+        continue-on-error: true
+        run: python newsletter/radar.py --days 14 --per-source 3
+
       - name: Calcular próximo número
         id: meta
         run: |
@@ -120,8 +128,9 @@ jobs:
           NEWSLETTER_APPROVAL_SECRET: ${{ secrets.NEWSLETTER_APPROVAL_SECRET }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python newsletter/approval.py create-issue "${{ steps.meta.outputs.out }}" --pr ${{ steps.pr.outputs.pull-request-number }}
-          python newsletter/approval.py send-preview "${{ steps.meta.outputs.out }}"
+          RADAR="newsletter/drafts/radar-${{ steps.meta.outputs.fecha }}.md"
+          python newsletter/approval.py create-issue "${{ steps.meta.outputs.out }}" --pr ${{ steps.pr.outputs.pull-request-number }} --radar "$RADAR"
+          python newsletter/approval.py send-preview "${{ steps.meta.outputs.out }}" --radar "$RADAR"
           git add "${{ steps.meta.outputs.out }}" newsletter/approvals/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

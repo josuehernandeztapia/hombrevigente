@@ -64,7 +64,38 @@ def numero_from_path(path: Path) -> str:
     return m.group(1) if m else path.stem
 
 
-def send_preview(path: Path) -> None:
+RADAR_MISSING = "📡 Radar de avances no disponible esta semana (el paso falló — revisa el run del draft)."
+
+
+def radar_markdown(radar: Path | None) -> str:
+    """Contenido del radar (newsletter/radar.py) o aviso si se pidió y no existe.
+
+    El radar va SOLO al editor (correo de preview + issue), nunca al número.
+    `None` = no se pidió (p. ej. re-preview tras una revisión) → cadena vacía."""
+    if radar is None:
+        return ""
+    if not radar.exists():
+        return RADAR_MISSING
+    return radar.read_text(encoding="utf-8").strip()
+
+
+def radar_html(radar: Path | None) -> str:
+    md = radar_markdown(radar)
+    if not md:
+        return ""
+    import markdown
+
+    inner = markdown.markdown(md, extensions=["extra", "sane_lists"])
+    return (
+        '<div style="font-family:sans-serif;max-width:640px;margin:24px auto;padding:16px;'
+        'background:#10202a;color:#e8e8e8;border-radius:8px;font-size:14px;">'
+        '<p style="margin-top:0;color:#9fd3ff;"><strong>SOLO PARA TI — no se envía a suscriptores.</strong> '
+        "Si algo merece entrar al número, pídelo en el issue y se verifica a fuente primaria.</p>"
+        f"{inner}</div>"
+    )
+
+
+def send_preview(path: Path, radar: Path | None = None) -> None:
     from render import render
 
     if os.environ.get("PULSO_MODE") == "shadow":
@@ -118,7 +149,7 @@ def send_preview(path: Path) -> None:
 </div>
 """
 
-    html = instructions + issue["html"]
+    html = instructions + issue["html"] + radar_html(radar)
     subject = f"[BORRADOR Pulso Nº{numero}] {issue['subject']} — responde OK para enviar"
 
     r = requests.post(
@@ -186,7 +217,7 @@ def _close_superseded_issues(repo: str, token: str, numero: str, *, keep: int) -
         print(f"WARN: no se pudieron cerrar issues previos del Nº{numero}: {e}", file=sys.stderr)
 
 
-def create_github_issue(path: Path, pr_number: int | None = None) -> int:
+def create_github_issue(path: Path, pr_number: int | None = None, radar: Path | None = None) -> int:
     meta, body = parse_issue(path)
     numero = numero_from_path(path)
     repo = os.environ.get("GITHUB_REPOSITORY", "josuehernandeztapia/hombrevigente")
@@ -196,6 +227,13 @@ def create_github_issue(path: Path, pr_number: int | None = None) -> int:
         return 0
 
     pr_line = f"\n- PR borrador: #{pr_number}" if pr_number else ""
+    radar_md = radar_markdown(radar)
+    radar_block = (
+        "\n<details><summary>📡 Radar de avances — solo para ti, no se envía</summary>\n\n"
+        f"{radar_md}\n\n</details>\n"
+        if radar_md
+        else ""
+    )
     issue_body = f"""## Aprobar Pulso Vigente Nº{numero}
 
 **Responde a este hilo por correo o comenta aquí:**
@@ -212,7 +250,7 @@ Archivo: `{path.as_posix()}`
 {body[:6000]}
 
 </details>
-"""
+{radar_block}"""
 
     import json as _json
 
@@ -258,10 +296,12 @@ def main() -> None:
 
     p_send = sub.add_parser("send-preview")
     p_send.add_argument("issue", type=Path)
+    p_send.add_argument("--radar", type=Path, default=None)
 
     p_ci = sub.add_parser("create-issue")
     p_ci.add_argument("issue", type=Path)
     p_ci.add_argument("--pr", type=int, default=0)
+    p_ci.add_argument("--radar", type=Path, default=None)
 
     p_ok = sub.add_parser("mark-approved")
     p_ok.add_argument("issue", type=Path)
@@ -271,11 +311,14 @@ def main() -> None:
 
     args = ap.parse_args()
     path = args.issue if args.issue.is_absolute() else REPO / args.issue
+    radar = getattr(args, "radar", None)
+    if radar is not None and not radar.is_absolute():
+        radar = REPO / radar
 
     if args.cmd == "send-preview":
-        send_preview(path)
+        send_preview(path, radar)
     elif args.cmd == "create-issue":
-        create_github_issue(path, args.pr or None)
+        create_github_issue(path, args.pr or None, radar)
     elif args.cmd == "mark-approved":
         mark_approved(path)
     elif args.cmd == "is-approved":
