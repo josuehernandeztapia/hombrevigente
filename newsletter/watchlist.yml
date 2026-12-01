@@ -39,8 +39,8 @@ fuentes_primarias:
     - eLife
   bases:
     - PubMed / Europe PMC
-    - ClinicalTrials.gov
-    - bioRxiv / medRxiv   # preprint -> etiquetar
+    - ClinicalTrials.gov  # -> radar.py (solo editor, no entra al número)
+    - bioRxiv / medRxiv   # preprint -> etiquetar · radar.py vía Europe PMC SRC:PPR
 
 prensa_contexto:
   - Endpoints News
