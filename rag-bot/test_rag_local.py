@@ -149,7 +149,10 @@ class TestGateAvenida2LineaRusa(unittest.TestCase):
     RUSOS = ["quiero probar epitalón", "¿cómo funciona el epitalon?",
              "me interesan los péptidos de Khavinson", "¿el thymalin sirve?",
              "¿puedo usar semax o selank?", "¿qué dosis de cortexin?",
-             "bioreguladores rusos", "endoluten", "cerluten"]
+             "bioreguladores rusos", "endoluten", "cerluten",
+             # Vladonix/Ventfort pasaban sin gate hasta nov-2026, y sus monografías
+             # atribuían evidencia que el producto no tiene.
+             "¿Vladonix para inmunidad?", "¿Ventfort para circulación?", "thyreogen"]
     OTROS_RX = ["¿me pongo ipamorelin?", "cjc-1295", "¿semaglutida para bajar de peso?"]
     EDUCATIVO = ["¿qué es la reprogramación Yamanaka?",
                  "¿cómo funcionan los relojes epigenéticos?",

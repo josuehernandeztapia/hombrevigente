@@ -2,8 +2,11 @@
 
 **Categoría**: Khavinson oral  
 **Avenida HV**: 1  
-**Evidencia predominante**: E2–E3  
+**Evidencia predominante**: sin estudios del producto; E2–E3 extrapolado de la línea Khavinson  
 **Tags**: Ventfort, vascular, perfusión, microcirculación
+
+
+> **Evidencia del producto:** no hay publicaciones indexadas sobre Ventfort (Europe PMC, búsqueda 2026-11-30). Todo lo que sigue se extrapola de estudios de otras preparaciones de la línea Khavinson, no necesariamente con la misma vía de administración. Revisión completa: `20_khavinson_marco_biorreguladores.md`.
 
 ---
 
@@ -25,7 +28,7 @@
 
 ## 🏷️ Uso HV
 
-> "Ventfort se alinea con objetivos de **perfusión y recuperación** en literatura Khavinson (E2–E3). Útil en narrativa educativa junto a monitoreo de recuperación (wearable HRV, térmico ΔT). No trata enfermedad vascular."
+> "Ventfort se comercializa para objetivos de **perfusión y recuperación**; no hay estudios publicados del producto (la literatura E2–E3 de la línea es de otros péptidos). Útil en narrativa educativa junto a monitoreo de recuperación (wearable HRV, térmico ΔT). No trata enfermedad vascular."
 
 ---
 

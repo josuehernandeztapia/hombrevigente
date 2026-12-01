@@ -2,8 +2,11 @@
 
 **Categoría**: Khavinson oral  
 **Avenida HV**: 1 con gate psiquiatría si bipolar  
-**Evidencia predominante**: E2–E3  
+**Evidencia predominante**: sin estudios del producto; E2–E3 extrapolado de la línea Khavinson  
 **Tags**: Cerluten, cerebro, SNC, neuroprotección
+
+
+> **Evidencia del producto:** no hay publicaciones indexadas sobre Cerluten (Europe PMC, búsqueda 2026-11-30). Todo lo que sigue se extrapola de estudios de otras preparaciones de la línea Khavinson, no necesariamente con la misma vía de administración. Revisión completa: `20_khavinson_marco_biorreguladores.md`.
 
 ---
 
@@ -17,13 +20,13 @@
 
 - Modulación genes relacionados con neurotransmisión y plasticidad en modelos.
 - Efectos en memoria y resistencia a estrés oxidativo en roedores envejecidos.
-- Estudios humanos pequeños en deterioro cognitivo leve (literatura rusa/europea E3).
+- No se localizaron estudios humanos de Cerluten; la afirmación previa de "estudios en deterioro cognitivo leve" no es verificable para este producto.
 
 ---
 
 ## 🏷️ Uso HV
 
-> "Cerluten se posiciona en literatura Khavinson (E2–E3) como soporte del **SNC** en envejecimiento. **No es tratamiento de trastorno bipolar ni sustituto de litio/quetiapina.** Si hay interés en ciclos Khavinson, requiere **validación psiquiatra**."
+> "Cerluten se comercializa dentro de la línea Khavinson como soporte del **SNC** en envejecimiento; no hay estudios publicados del producto (la literatura E2–E3 es de otros péptidos de la línea). **No es tratamiento de trastorno bipolar ni sustituto de litio/quetiapina.** Si hay interés en ciclos Khavinson, requiere **validación psiquiatra**."
 
 ---
 
