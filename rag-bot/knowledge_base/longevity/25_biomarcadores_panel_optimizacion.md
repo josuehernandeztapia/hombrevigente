@@ -130,3 +130,7 @@ Ver Blueprint (referencia interna, verificar precio vigente antes de citarlo): V
 ### Evidencia reciente (Pulso Nº019 · 2026-10-22)
 - **Las terapias "una sola inyección" contra PCSK9 llegan a revisión formal** — *Curr Atheroscler Rep 2026, PMID 42878939*. s11883-026-01470-8 · E3.
   - Estas terapias siguen en investigación y, cuando lleguen, serán para perfiles de riesgo específicos bajo supervisión médica — no un reemplazo del trabajo de base. **Lo que SÍ puedes mover hoy:** tu **ApoB** sigue siendo uno de los marcadores con mayor evidencia para riesgo cardiovascular. Pídelo en tu próximo panel de laboratorio, conoce tu número y trabájalo con alimentación, actividad física y, si tu médico lo indica, tratamiento establecido.
+
+### Evidencia reciente (Pulso Nº020 · 2026-11-26)
+- **Lo que la pediatría del colesterol te recuerda sobre tu propio ApoB** — *Expert Opin Pharmacother 2026, PMID 43021678*. 14656566.2026.2763328 · E3.
+  - El mensaje de fondo no es solo pediátrico. La lógica detrás del manejo temprano de HF —reducir la "carga-años" de LDL/ApoB antes de que haga daño acumulado— aplica también a ti como adulto. **Lo que SÍ puedes mover hoy:** pide un panel que incluya **ApoB** (no solo LDL-C), conoce tu número de referencia, y trabájalo con alimentación, actividad física y, si tu médico lo indica, terapia farmacológica. Cuanto antes se optimiza, menor la exposición acumulada.

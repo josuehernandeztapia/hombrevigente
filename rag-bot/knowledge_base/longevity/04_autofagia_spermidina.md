@@ -106,3 +106,8 @@ Conceptualmente complementarios (autofagia + NAD+) en Av.1; sin RCT largo de com
 - Tabla estudios humanos + motor justificación (sueño/energía, stack C1).
 - Cero huecos de citas pendientes en cuerpo del documento.
 - Próxima revisión: RCT memoria replicado en N>200 o meta-análisis poliaminas cardiometabólicas post-2020.
+
+### Evidencia reciente (Pulso Nº020 · 2026-11-26)
+- **Apagar 3 genes de autofagia envejece ratones a velocidad acelerada** — *Cell Death Differ 2026, PMID 43039929*. s41418-026-01934-z · E2.
+  - Es evidencia preclínica (ratón), no humana — se estudia como mecanismo, no como intervención lista para usarse. Pero conecta directamente con el interés creciente en moduladores de autofagia como la **espermidina**, que se investiga por su capacidad de inducir este mismo proceso de limpieza celular. Aún en investigación en humanos; no es base para afirmar reversión de edad.
+  - Límite: en investigación / preclínico; no establece efecto en personas.

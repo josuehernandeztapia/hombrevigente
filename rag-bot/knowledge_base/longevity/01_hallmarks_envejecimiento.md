@@ -118,3 +118,7 @@ No. El marco es heurístico para investigación y educación (E1).
 ### Evidencia reciente (Pulso Nº019 · 2026-10-22)
 - **Modelos de IA evalúan cientos de combinaciones fármaco-proteína para acelerar el descubrimiento** — *eLife 2026, PMID 42862171*. elife.110475 · E3.
   - Este tipo de evaluación rigurosa es exactamente lo que separa el hype de la sustancia en IA×biología. Compañías como Insilico Medicine o Isomorphic Labs dependen de que estos modelos de co-folding funcionen de verdad para acortar los tiempos de descubrimiento de fármacos, incluidos los relevantes para longevidad. Nada accionable para ti hoy directamente — pero es el tipo de infraestructura que, si madura, podría acelerar la llegada de las terapias que cubrimos en la sección Accionable.
+
+### Evidencia reciente (Pulso Nº020 · 2026-11-26)
+- **Un mapa de IA para encontrar geroprotectores escondidos en la naturaleza** — *Biogerontology 2026, PMID 43024109*. s10522-026-10543-9 · E3.
+  - Esto es minería computacional de candidatos — un paso de identificación, no de validación clínica. Ningún compuesto señalado aquí debe asumirse como geroprotector confirmado en humanos todavía; es radar de frontera, no protocolo.
