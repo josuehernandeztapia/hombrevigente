@@ -75,7 +75,8 @@ jobs:
             test_claim_guard.py \
             test_api_v1.py \
             test_newsletter_topics.py \
-            test_newsletter_radar.py
+            test_newsletter_radar.py \
+            test_newsletter_render.py
 
       - name: Golden set (gates-only)
         run: python golden_runner.py --gates-only
