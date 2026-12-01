@@ -148,6 +148,44 @@ def save_state(path: Path, data: dict) -> None:
     (STATE_DIR / f"{n}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def _close_superseded_issues(repo: str, token: str, numero: str, *, keep: int) -> None:
+    """Cierra los issues "Aprobar Pulso NºX" anteriores del MISMO número.
+
+    Mientras un número no se aprueba, el draft semanal lo regenera y abría un
+    issue nuevo cada jueves sin cerrar el anterior: el Nº020 acumuló 5 (nov-2026)
+    y el watchdog mandaba 5 avisos por la misma aprobación. Solo vale el último
+    — es el que tiene el contenido vigente. Nunca falla el draft por esto.
+    """
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    title = f"Aprobar Pulso Nº{numero}"
+    try:
+        r = requests.get(
+            f"https://api.github.com/repos/{repo}/issues",
+            headers=headers,
+            params={"state": "open", "labels": "pulso-approval", "per_page": 100},
+            timeout=30,
+        )
+        r.raise_for_status()
+        for it in r.json():
+            if it.get("pull_request") or it["number"] == keep or it.get("title") != title:
+                continue
+            requests.post(
+                f"https://api.github.com/repos/{repo}/issues/{it['number']}/comments",
+                headers=headers,
+                json={"body": f"Reemplazado por #{keep} (versión más reciente del borrador)."},
+                timeout=30,
+            )
+            requests.patch(
+                f"https://api.github.com/repos/{repo}/issues/{it['number']}",
+                headers=headers,
+                json={"state": "closed", "state_reason": "not_planned"},
+                timeout=30,
+            )
+            print(f"Issue #{it['number']} cerrado (reemplazado por #{keep})")
+    except Exception as e:  # pragma: no cover — limpieza best-effort
+        print(f"WARN: no se pudieron cerrar issues previos del Nº{numero}: {e}", file=sys.stderr)
+
+
 def create_github_issue(path: Path, pr_number: int | None = None) -> int:
     meta, body = parse_issue(path)
     numero = numero_from_path(path)
@@ -195,6 +233,7 @@ Archivo: `{path.as_posix()}`
     r.raise_for_status()
     issue_num = r.json()["number"]
     issue_url = r.json()["html_url"]
+    _close_superseded_issues(repo, token, numero, keep=issue_num)
 
     meta["approved"] = False
     meta["approval_status"] = "pending"

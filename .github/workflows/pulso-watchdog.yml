@@ -58,6 +58,23 @@ jobs:
                    --json number,title,createdAt \
                    --jq '.[] | [.number, .title, .createdAt] | @tsv')
 
+          # (c) Bridge editorial: cada envío debe llegar al corpus. Entre sep y oct
+          # 2026 el disparo falló con 403 en 6 aprobaciones seguidas y nadie se
+          # enteró (continue-on-error). Si el último registro de envío en main es
+          # más nuevo que la última corrida exitosa del bridge (+1 día de holgura),
+          # el corpus se está quedando atrás.
+          SENT_AT=$(gh api "repos/${REPO}/commits?path=newsletter/approvals&sha=main&per_page=1" \
+                    --jq '.[0].commit.committer.date' 2>/dev/null || echo "")
+          BRIDGE_AT=$(gh run list --repo "$REPO" --workflow newsletter-editorial-bridge.yml \
+                      --status success --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+          if [ -n "$SENT_AT" ]; then
+            SENT_S=$(date -u -d "$SENT_AT" +%s)
+            BRIDGE_S=0; [ -n "$BRIDGE_AT" ] && BRIDGE_S=$(date -u -d "$BRIDGE_AT" +%s)
+            if [ $(( SENT_S - BRIDGE_S )) -gt 86400 ]; then
+              FLAGS="${FLAGS}<li>El último Pulso enviado (${SENT_AT%%T*}) <b>no llegó al corpus</b>: el bridge editorial no corre con éxito desde ${BRIDGE_AT%%T*}. <a href='https://github.com/${REPO}/actions/workflows/newsletter-editorial-bridge.yml'>Revisar bridge</a></li>"
+            fi
+          fi
+
           if [ -z "$FLAGS" ]; then
             echo "✅ Pipeline Pulso sano — sin avisos."
             exit 0
