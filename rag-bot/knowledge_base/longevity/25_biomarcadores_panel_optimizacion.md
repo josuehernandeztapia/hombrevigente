@@ -114,3 +114,19 @@ Ver Blueprint (referencia interna, verificar precio vigente antes de citarlo): V
 ### Evidencia reciente (Pulso Nº010 · 2026-08-09)
 - **Los inhibidores de PCSK9 y la inflamación: más que colesterol** — *JACC Asia, 2026-08-01. PMID 42554391. DOI 10.1016/j.jacasi.2026.05.033* · E3.
   - El colesterol LDL sigue siendo el objetivo principal, pero la narrativa se complejiza: el riesgo cardiovascular es también un problema inflamatorio crónico. **Lo que sí puedes mover hoy:** conoce tu **ApoB** (marcador de partículas aterogénicas totales, con mayor resolución que el LDL-C clásico) y tu **hsCRP** (proxy de inflamación vascular de bajo grado). Ambos son accesibles en laboratorio de rutina. La optimización de lípidos e inflamación no son rutas separadas — se estudia que convergen.
+
+### Evidencia reciente (Pulso Nº015 · 2026-09-17)
+- **La píldora que podría reemplazar la inyección de PCSK9** — *Expert Opinion on Pharmacotherapy 2026, PMID 42709041*. 14656566.2026.2732054 · E3.
+  - Que exista una versión oral en evaluación no cambia lo que puedes hacer hoy: tu **ApoB** sigue siendo, con la evidencia actual, uno de los marcadores más sólidos de riesgo cardiovascular —más informativo que el LDL-C solo en muchos perfiles. Mídelo, conoce tu número y trabájalo con alimentación, actividad física y, si tu médico lo indica, con terapia farmacológica ya disponible. La vía oral, si se confirma, sería una opción de **adherencia**, no una promesa de resultado distinto.
+
+### Evidencia reciente (Pulso Nº016 · 2026-09-24)
+- **El ensayo que aún no tiene resultados (pero sí un diseño riguroso)** — *BMJ Open 2026, PMID 42760081*. bmjopen-2026-124025 · E3.
+  - Vale la pena mencionarlo justo porque *no* promete nada todavía. El ángulo real para ti hoy: si tienes un perfil metabólico con resistencia a la insulina, tu **ApoB** y tu perfil lipídico siguen siendo los marcadores con más evidencia acumulada para gestionar riesgo cardiovascular — con o sin este ensayo. El omega-3 como adyuvante metabólico está **en investigación**; no sustituye el trabajo de base (composición corporal, sensibilidad a la insulina, lo que tu médico indique).
+
+### Evidencia reciente (Pulso Nº017 · 2026-10-01)
+- **Tu LDL puede estar "bien" mientras tu riesgo real se esconde en otro número** — *J Diabetes Metab Disord 2026, PMID 42801018*. 42801018 / 10.1007/s40200-026-02091-3 · E3.
+  - Esto no cambia la jerarquía de evidencia sobre lípidos y riesgo cardiovascular — la refuerza. Lo que sí cambia es tu checklist de laboratorio: si tu LDL sale "normal" pero tienes marcadores de resistencia a la insulina, triglicéridos altos o historia familiar, **pide que incluyan ApoB** en tu panel. Es un dato de bajo costo, alta disponibilidad, y de los de mayor evidencia acumulada para afinar decisiones junto con tu médico — no para autodiagnosticarte.
+
+### Evidencia reciente (Pulso Nº019 · 2026-10-22)
+- **Las terapias "una sola inyección" contra PCSK9 llegan a revisión formal** — *Curr Atheroscler Rep 2026, PMID 42878939*. s11883-026-01470-8 · E3.
+  - Estas terapias siguen en investigación y, cuando lleguen, serán para perfiles de riesgo específicos bajo supervisión médica — no un reemplazo del trabajo de base. **Lo que SÍ puedes mover hoy:** tu **ApoB** sigue siendo uno de los marcadores con mayor evidencia para riesgo cardiovascular. Pídelo en tu próximo panel de laboratorio, conoce tu número y trabájalo con alimentación, actividad física y, si tu médico lo indica, tratamiento establecido.

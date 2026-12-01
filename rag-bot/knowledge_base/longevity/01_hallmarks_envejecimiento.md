@@ -106,3 +106,15 @@ No. El marco es heurístico para investigación y educación (E1).
 ### Evidencia reciente (Pulso Nº009 · 2026-07-30)
 - **Veinte años de diseño de proteínas con IA: el mapa bibliométrico** — *Probiotics Antimicrob Proteins, 2026-07-18. PMID 42470596. DOI 10.1007/s12602-026-11131-6* · E3.
   - El diseño de proteínas con IA no es solo un logro técnico; es la infraestructura que acelera el descubrimiento de moléculas relevantes para el envejecimiento —desde péptidos senolíticos hasta variantes de enzimas de reparación de ADN. **La velocidad de iteración que antes tomaba décadas ahora toma meses**. Es un cambio en la etapa de *descubrimiento*: acorta el diseño de moléculas candidatas, no las fases de validación en humanos que determinan si algo llega a ser una intervención disponible.
+
+### Evidencia reciente (Pulso Nº015 · 2026-09-17)
+- **La IA entra al diagnóstico de enfermedades que antes tardaban años** — *Cells 2026, PMID 42738907*. cells15171614 · E3.
+  - Fabry es un caso de nicho, pero la arquitectura importa: cuando la IA logra comprimir años de diagnóstico diferencial en modelos predictivos, ese mismo pipeline eventualmente se dirige hacia diabetes tipo 2, hígado graso y otras condiciones metabólicas comunes. Vale la pena seguir esta capa de IA×biología como radar de hacia dónde va el diagnóstico de precisión, no como herramienta disponible hoy en tu chequeo anual.
+
+### Evidencia reciente (Pulso Nº016 · 2026-09-24)
+- **Organoides cerebrales: la plataforma que está redefiniendo cómo se estudia el cerebro humano** — *Cell Mol Neurobiol 2026, PMID 42758369*. s10571-026-01808-5 · E3.
+  - El valor no está en el organoide aislado, sino en lo que habilita: menos dependencia de modelos animales, más traducción a biología humana real, y datos de mayor resolución para alimentar pipelines de IA en descubrimiento de fármacos. Es infraestructura, no un tratamiento — pero infraestructura es exactamente lo que acelera (o frena) todo lo demás en este espacio.
+
+### Evidencia reciente (Pulso Nº019 · 2026-10-22)
+- **Modelos de IA evalúan cientos de combinaciones fármaco-proteína para acelerar el descubrimiento** — *eLife 2026, PMID 42862171*. elife.110475 · E3.
+  - Este tipo de evaluación rigurosa es exactamente lo que separa el hype de la sustancia en IA×biología. Compañías como Insilico Medicine o Isomorphic Labs dependen de que estos modelos de co-folding funcionen de verdad para acortar los tiempos de descubrimiento de fármacos, incluidos los relevantes para longevidad. Nada accionable para ti hoy directamente — pero es el tipo de infraestructura que, si madura, podría acelerar la llegada de las terapias que cubrimos en la sección Accionable.

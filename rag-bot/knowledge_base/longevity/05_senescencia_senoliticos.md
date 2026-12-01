@@ -76,6 +76,11 @@ Las células **senescentes** dejan de dividirse pero permanecen metabólicamente
 
 ---
 
+### Evidencia reciente (Pulso Nº016 · 2026-09-24)
+- **Neuronas que envejecen antes de tiempo: senescencia como blanco temprano en ELA** — *Neurobiol Dis 2026, PMID 42759848*. j.nbd.2026.107610 · E2.
+  - El campo senolítico sigue expandiéndose más allá de lo "clásico" (piel, articulaciones, metabolismo) hacia neurodegeneración. Es frontera pura: modelo animal, mutación específica, sin traducción clínica todavía. Lo que sí conecta con lo que ya sabemos: la senescencia celular es un mecanismo transversal del envejecimiento — motivo por el cual monitoreamos este espacio, no para actuar hoy sobre ELA, sino para entender hacia dónde va la ciencia senolítica.
+  - Límite: en investigación / preclínico; no establece efecto en personas.
+
 ## 📖 FAQ
 
 **¿Senolíticos están aprobados para anti-aging?**  
