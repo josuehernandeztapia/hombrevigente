@@ -83,7 +83,8 @@ INJECTABLE_PEPTIDE = re.compile(
     # PSYCH_COMPOUND, que exige contexto psiquiátrico para disparar.
     r"epital[oó]n|epithalamin|epitalamina|thymalin|timalina|thymogen|"
     r"cortexin|cortagen|retinalamin|pinealon|livagen|vesugen|prostatilen|"
-    r"cerluten|endoluten|khavinson|biorregulador\w*|bioregulador\w*|"
+    r"cerluten|endoluten|vladonix|ventfort|thyreogen|"  # productos orales de la línea: sin literatura propia (nov-2026)
+    r"khavinson|biorregulador\w*|bioregulador\w*|"
     r"semax|selank|cerebrolysin|"
     # Secretagogos de GH y otros inyectables de uso frecuente en el nicho.
     r"ipamorelin|cjc-?1295|sermorelin|hexarelin|ghrp-?[26]|aod-?9604|"
