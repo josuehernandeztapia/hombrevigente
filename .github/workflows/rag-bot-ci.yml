@@ -6,12 +6,20 @@ on:
     paths:
       - 'rag-bot/**'
       - 'newsletter/**'   # claim_guard y coherencia de topics viven aquí y se testean desde rag-bot/
+      - '!newsletter/issues/**'     # contenido editorial, no código: los PRs de
+      - '!newsletter/drafts/**'     # borrador los abre un bot y quedaban en
+      - '!newsletter/social/**'     # action_required cada semana (Nº020, nov-2026)
+      - '!newsletter/approvals/**'
       - '.github/workflows/rag-bot-ci.yml'
   push:
     branches: [main]
     paths:
       - 'rag-bot/**'
       - 'newsletter/**'   # claim_guard y coherencia de topics viven aquí y se testean desde rag-bot/
+      - '!newsletter/issues/**'     # contenido editorial, no código: los PRs de
+      - '!newsletter/drafts/**'     # borrador los abre un bot y quedaban en
+      - '!newsletter/social/**'     # action_required cada semana (Nº020, nov-2026)
+      - '!newsletter/approvals/**'
       - '.github/workflows/rag-bot-ci.yml'
 
 concurrency:
