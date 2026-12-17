@@ -1,0 +1,16 @@
+<!-- REVISAR Y VERIFICAR FUENTES ANTES DE PUBLICAR. Sigue EDITORIAL.md. -->
+# LinkedIn — post (Nº022)
+
+La edición genética del LDL llega a una revisión crítica sobre qué tan duradera es realmente, un estudio en gusanos sacude la narrativa simple de "más autofagia = más vida", y un ensayo factorial humano conecta el omega-3 con marcadores de envejecimiento biológico. Lo que sí puedes mover hoy: tu **ApoB** y tu **ingesta de omega-3**.
+
+▸ La edición de PCSK9 ya está en clínica: ahora toca responder si dura. Una revisión crítica publicada en *Signal Transduction and Targeted Therapy* examina el estado de la edición de bases dirigida a *PCSK9* —la estrategia detrás de programas como el de Verve/Lilly— y pone sobre la mesa las preguntas que el entusiasmo inicial dejó pendientes: **durabilidad del efecto a largo plazo, seguridad fuera de diana y variabilidad de respuesta entre individuos**. El mensaje central no es que la tecnología falle, sino que "una sola inyección para siempre" sigue siendo una hipótesis en investigación, no un hecho consumado. (Fuente: Signal Transduct Target Ther 2026, PMID 43193504.)
+▸ El gen de la autofagia no siempre alarga la vida: depende de las condiciones. Un estudio en *eLife* apagó genes de la vía de autofagia en *Caenorhabditis elegans* y encontró algo incómodo para el dogma popular: los efectos sobre la longevidad fueron **altamente dependientes del contexto** —temperatura, dieta y cepa del organismo modificaron (e incluso revirtieron) el resultado esperado. La autofagia no actúa como un interruptor universal de "más es mejor". (Fuente: Elife 2026, PMID 43152446.)
+▸ La IA en descubrimiento de fármacos pasa de promesa a infraestructura. Una revisión crítica en *Drug Design, Development and Therapy* traza la evolución del diseño de fármacos asistido por computadora —del cribado virtual clásico al aprendizaje profundo actual—, incluyendo el salto que herramientas tipo AlphaFold y el diseño generativo de proteínas representaron para identificar candidatos terapéuticos más rápido y con menor costo de ensayo-error. (Fuente: Drug Des Devel Ther 2026, PMID 43190142.)
+▸ DO-HEALTH: el omega-3 se asocia con un reloj biológico más lento. Un análisis secundario del ensayo factorial **DO-HEALTH (2×2×2)**, publicado en *GeroScience*, encontró que la **capacidad intrínseca** —una medida compuesta de función física, cognitiva y sensorial usada en geriatría— se correlaciona con relojes epigenéticos de edad biológica, y que la **suplementación con omega-3** se asoció con una trayectoria más favorable de estos marcadores en adultos mayores. (Fuente: Geroscience 2026, PMID 43193796.)
+▸ Para ti, miembro Plus. 1. Agrega **ApoB** a tu próximo panel de sangre si aún no lo mides.
+
+Ninguna de las cuatro historias de hoy es una solución lista para usar — son, en conjunto, un recordatorio de cómo avanza realmente la ciencia de longevidad: con revisiones que matizan el hype (PCSK9, autofagia) y con datos humanos sólidos que refuerzan lo que ya puedes practicar (omega-3, ApoB). La disciplina está en no confundir "en investigación" con "disponible hoy".
+
+Suscríbete a Pulso Vigente → hombrevigente.com
+
+#longevidad #optimización #saludmasculina #biohacking #HombreVigente
