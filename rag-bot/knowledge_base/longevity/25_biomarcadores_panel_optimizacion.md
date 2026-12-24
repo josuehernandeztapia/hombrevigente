@@ -134,3 +134,7 @@ Ver Blueprint (referencia interna, verificar precio vigente antes de citarlo): V
 ### Evidencia reciente (Pulso Nº020 · 2026-11-26)
 - **Lo que la pediatría del colesterol te recuerda sobre tu propio ApoB** — *Expert Opin Pharmacother 2026, PMID 43021678*. 14656566.2026.2763328 · E3.
   - El mensaje de fondo no es solo pediátrico. La lógica detrás del manejo temprano de HF —reducir la "carga-años" de LDL/ApoB antes de que haga daño acumulado— aplica también a ti como adulto. **Lo que SÍ puedes mover hoy:** pide un panel que incluya **ApoB** (no solo LDL-C), conoce tu número de referencia, y trabájalo con alimentación, actividad física y, si tu médico lo indica, terapia farmacológica. Cuanto antes se optimiza, menor la exposición acumulada.
+
+### Evidencia reciente (Pulso Nº022 · 2026-12-24)
+- **La medicina de precisión entra a las terapias para bajar tu LDL-C** — *BMC Cardiovasc Disord 2026, PMID 43206718*. s12872-026-07170-0 · E3.
+  - El mensaje de fondo no cambia: el **LDL-C y el ApoB** siguen siendo de los marcadores con mayor respaldo para riesgo cardiovascular, y la dirección del campo es hacia una optimización más individualizada —no hacia protocolos genéricos. **Lo que SÍ puedes mover hoy:** conoce tu ApoB y LDL-C actuales, discute con tu médico qué tan agresivo debe ser tu objetivo según tu perfil de riesgo completo (no solo un número), y recuerda que la "precisión" en este campo todavía está en consolidación de evidencia, no en un protocolo listo para autoaplicar.
