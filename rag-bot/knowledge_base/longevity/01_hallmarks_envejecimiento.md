@@ -122,3 +122,7 @@ No. El marco es heurístico para investigación y educación (E1).
 ### Evidencia reciente (Pulso Nº020 · 2026-11-26)
 - **Un mapa de IA para encontrar geroprotectores escondidos en la naturaleza** — *Biogerontology 2026, PMID 43024109*. s10522-026-10543-9 · E3.
   - Esto es minería computacional de candidatos — un paso de identificación, no de validación clínica. Ningún compuesto señalado aquí debe asumirse como geroprotector confirmado en humanos todavía; es radar de frontera, no protocolo.
+
+### Evidencia reciente (Pulso Nº022 · 2026-12-24)
+- **Una revisión crítica pone el hype de la IA en descubrimiento de fármacos en perspectiva** — *Drug Des Devel Ther 2026, PMID 43190142*. dddt.s655569 · E3.
+  - Es sano leer estas revisiones junto a los titulares de "la IA descubrió un fármaco en semanas". La realidad documentada es más matizada: la IA acelera etapas específicas del proceso (cribado virtual, predicción de estructuras), pero el camino de un candidato hasta un fármaco aprobado sigue siendo largo y regulado. Útil para calibrar expectativas cuando leas anuncios de empresas de IA×bio.
