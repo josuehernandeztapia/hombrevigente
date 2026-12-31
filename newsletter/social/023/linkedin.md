@@ -1,0 +1,15 @@
+<!-- REVISAR Y VERIFICAR FUENTES ANTES DE PUBLICAR. Sigue EDITORIAL.md. -->
+# LinkedIn — post (Nº023)
+
+Cierra el año con una revisión que confirma el marcador cardiovascular que ya deberías conocer, un nuevo eje autofagia-inmunidad en la ciencia de la senescencia, una enzima diseñada por IA sin plantilla previa, y el reloj circadiano entrando oficialmente a la lista de hallmarks del envejecimiento.
+
+▸ El colesterol lleva décadas contando la misma historia: tu ApoB manda. Una revisión narrativa en *J Yeungnam Med Sci* recorre el pasado, presente y futuro del LDL-colesterol como motor de la aterosclerosis. El mensaje de fondo no es nuevo, pero sigue siendo el más sólido en medicina cardiovascular: la carga de partículas que contienen ApoB —no solo la concentración de LDL— es el determinante central del riesgo aterogénico a largo plazo, y las estrategias de reducción (farmacológicas y de estilo de vida) continúan siendo la palanca más estudiada para modificar ese riesgo. (Fuente: J Yeungnam Med Sci 2026, PMID 43244515.)
+▸ Autofagia, senescencia y sistema inmune: el nuevo eje que vigila tus células. Una revisión en *Trends in Cell Biology* propone que la autofagia celular no solo "limpia" componentes dañados, sino que actúa como bisagra entre la senescencia celular y la vigilancia inmune: células senescentes mal eliminadas por fallas autofágicas podrían escapar del control inmunitario, perpetuando inflamación crónica de bajo grado. Es un marco mecanístico —no un ensayo en humanos— que conecta tres procesos que hasta ahora se estudiaban por separado. (Fuente: Trends Cell Biol 2026, PMID 43251355.)
+▸ Una metaloenzima diseñada sin plantilla: la IA ya construye desde cero. En *Science*, un equipo reporta el diseño "zero-shot" de una metaloenzima de novo: es decir, sin usar una estructura previa como plantilla, el sistema generó directamente una proteína funcional con sitio metálico activo. Es un salto conceptual frente al diseño de proteínas asistido por plantillas (tipo RFdiffusion/AlphaFold aplicado a variantes conocidas): aquí se parte de cero y el resultado funciona experimentalmente. (Fuente: Science 2026, PMID 43056425.)
+▸ Para ti, miembro Plus. Cierre de año sin anuncios de ruptura: las cuatro piezas de este número son consolidación, no revolución. Eso también es información útil — te dice en qué terreno la ciencia ya tiene piso firme (ApoB, circadiano) y en cuál sigue construyendo los cimientos (autofagia-inmunidad, diseño proteico de novo).
+
+Si tuvieras que mover una sola palanca entrando a 2027, que sea medir tu ApoB y revisar tu consistencia de horario de sueño. Son las dos piezas de este número con mayor respaldo acumulado — el resto es el mapa de hacia dónde va la investigación, no una instrucción para hoy.
+
+Suscríbete a Pulso Vigente → hombrevigente.com
+
+#longevidad #optimización #saludmasculina #biohacking #HombreVigente
