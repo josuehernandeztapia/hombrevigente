@@ -3,5 +3,7 @@
   "issue_path": "newsletter/issues/2026-12-023.md",
   "github_issue": 149,
   "pr": 148,
-  "status": "pending"
+  "status": "pending",
+  "sent_at": "2027-01-01T17:19:00Z",
+  "broadcast_id": "76136664-e1eb-4a31-86f3-c0713d2bc8e3"
 }
